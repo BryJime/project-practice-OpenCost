@@ -3,6 +3,8 @@ import SearchBar from './SearchBar.jsx';
 
 const HomePage = () => {
 
+  
+
 
   return (
 
