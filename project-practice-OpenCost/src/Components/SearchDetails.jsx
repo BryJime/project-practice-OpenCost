@@ -11,7 +11,7 @@ const SearchDetails = () => {
             <NavBar />
             <div>
                 <h1>Search Details Page</h1>
-            </div>
+            </div>  
         
         </>
     );

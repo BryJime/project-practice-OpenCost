@@ -1,0 +1,51 @@
+
+  [
+    {
+      "id": 1,
+      "description": "X-ray Chest 2 Views",
+      "facility": "Main Hospital",
+      "setting": "Outpatient",
+      "cptCode": "71046",
+      "charge": 180
+    },
+    {
+      "id": 2,
+      "description": "X-ray Lumbar Spine 2-3 Views",
+      "facility": "Clinic",
+      "setting": "Outpatient",
+      "cptCode": "72100",
+      "charge": 240
+    },
+    {
+      "id": 3,
+      "description": "CT Abdomen and Pelvis with Contrast",
+      "facility": "Main Hospital",
+      "setting": "Outpatient",
+      "cptCode": "74177",
+      "charge": 1450
+    },
+    {
+      "id": 4,
+      "description": "CT Head without Contrast",
+      "facility": "Main Hospital",
+      "setting": "Inpatient",
+      "cptCode": "70450",
+      "charge": 1200
+    },
+    {
+      "id": 5,
+      "description": "MRI Brain without Contrast",
+      "facility": "Clinic",
+      "setting": "Outpatient",
+      "cptCode": "70551",
+      "charge": 2100
+    },
+    {
+      "id": 6,
+      "description": "MRI Lumbar Spine without Contrast",
+      "facility": "Main Hospital",
+      "setting": "Outpatient",
+      "cptCode": "72148",
+      "charge": 1950
+    }
+  ]

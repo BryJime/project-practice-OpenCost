@@ -1,16 +1,46 @@
 import NavBar from './NavBar.jsx';
 import SearchBar from './SearchBar.jsx';
+import { useState } from 'react';
+import { useNavigate } from "react-router-dom";
+import MockDataHospitalX from '../MockData/MockDataHospitalX.json';
 
-const HomePage = () => {
+const HomePage = ({ onToggleDarkMode, isDarkMode }) => {
 
-  
+  const [ input, setInput ] = useState("");
+  const [ validInput, setValidInput ] = useState(null);
+  const navigate = useNavigate();
 
+  console.log("Mock Data: ", MockDataHospitalX);
+
+
+
+  const searchForProcedures = (e) => {
+    e.preventDefault();
+
+    const search = input.toLowerCase().trim();
+
+    const results = MockDataHospitalX.filter(procedure => { 
+        const procedureName = procedure.description.toLowerCase().split(', ');
+
+        return procedureName.some(word => word.includes(search));
+    } )
+
+    if (!results.length) {
+      setValidInput(false);
+    } else {
+      setValidInput(true);
+      navigate('/search', { state: { results } });
+    }
+
+    console.log("Search Results: ", results);
+
+  }
 
   return (
 
     <div className="home-wrapper">
 
-      <NavBar />
+      <NavBar onToggleDarkMode={onToggleDarkMode} isDarkMode={isDarkMode} />
 
       <section className="hero-section">
         <div className="hero-image-wrapper">
@@ -27,7 +57,7 @@ const HomePage = () => {
             Easily compare cash prices for X-rays, CT scans, MRIs, and ultrasounds at facilities near you.
           </p>
 
-          <SearchBar />
+          <SearchBar input={input} setInput={(event) => setInput(event.target.value)} onClick={searchForProcedures}/>
 
         </div>
       </section>

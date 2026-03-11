@@ -1,17 +1,30 @@
 import NavBar from './NavBar.jsx';
 import SearchBar from './SearchBar.jsx';
 import Map from './Map.jsx';
+import MockDataHospitalX from '../MockData/MockDataHospitalX.json';
+import ProcedureCard from './ProcedureCard.jsx';
+import { useState } from 'react';
+import { useNavigate } from "react-router-dom";
 
-const SearchPage = () => {
+
+
+const SearchPage = ({ onToggleDarkMode, isDarkMode }) => {
+
+    
+    const [ input, setInput ] = useState("");
+    
+    
+    console.log('Mock Data: ', MockDataHospitalX[1].description);
+    console.log("Input Value: ", input)
 
     return (
         <>
-            <NavBar />
+            <NavBar onToggleDarkMode={onToggleDarkMode} isDarkMode={isDarkMode} />
             <div>
                 <br />
 
                 <div className="search-bar-wrapper">
-                    <SearchBar />
+                    <SearchBar input={input} setInput={(event) => setInput(event.target.value)} onClick={''}/>
 
                     <div className="controls-bar">
 
@@ -44,7 +57,11 @@ const SearchPage = () => {
                     </div>
                     <div >
                         <section className="facility-result-card-container">
-                            {/* Facility card components would be rendered here */}
+                            {/* Facility card components would be rendered here */
+                            <ProcedureCard />
+
+
+                            }
                         </section>
                     </div>
                 </section>
